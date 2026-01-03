@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Projeto js</title>
+</head>
+<body>
+ <p>Adicione sua tarefa</p>
+ <input  id="entrada" type="text" value="teste"/> 
+ <button onclick="salvarDados()">Salvar</button>
+
+  <br>
+  <p> Suas tarefas:</p>
+ <div>
+    <ul id="resultados"></ul>
+ </div>
+ 
+
+
+ 
+    
+
+
+    <script> 
+    let listaDeTarefas = [];
+
+
+    function salvarDados () {
+        let entrada = document.getElementById("entreda").value;
+        listaDeTarefas.push(entrada);
+        mostrar();
+        
+      
+    };
+
+    function mostrar () {
+        let ul = document.getElementById("resultados");
+        let html = "";
+        listaDeTarefas.forEach(elemento => {
+            console.log(elemento);
+             html += `<li>${elemento}</li>`; 
+             
+            
+        });
+
+        ul.innerHTML = html;
+
+
+
+    };
+
+
+    </script>
+</body>
+</html>
